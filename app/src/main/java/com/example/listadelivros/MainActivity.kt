@@ -12,6 +12,19 @@ import org.json.JSONObject
 import java.net.URL
 import android.widget.AdapterView
 import android.database.sqlite.SQLiteDatabase
+/*
+Nome: Pedro Amaral Machado
+RA: 2171392411002
+
+Nome: Rafaela Lima Rodrigues
+RA: 2171392411027
+
+Nome: Alan Nogueira da Silva
+RA: 2171392321020
+
+Objetivo:
+Utilizando as aulas de Android e Kotlin criar um aplicativo simples.
+ */
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val GOOGLE_URL = "https://www.googleapis.com/books/v1/volumes?q="
