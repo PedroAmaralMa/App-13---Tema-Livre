@@ -12,8 +12,11 @@ import org.json.JSONObject
 import java.net.URL
 import android.widget.AdapterView
 import android.database.sqlite.SQLiteDatabase
+<<<<<<< HEAD
 import android.util.Log
 
+=======
+>>>>>>> b2c796ef48b0ee432983c24d480059c0d196bd8e
 /*
 Nome: Pedro Amaral Machado
 RA: 2171392411002
