@@ -12,6 +12,21 @@ import org.json.JSONObject
 import java.net.URL
 import android.widget.AdapterView
 import android.database.sqlite.SQLiteDatabase
+import android.util.Log
+
+/*
+Nome: Pedro Amaral Machado
+RA: 2171392411002
+
+Nome: Rafaela Lima Rodrigues
+RA: 2171392411027
+
+Nome: Alan Nogueira da Silva
+RA: 2171392321020
+
+Objetivo:
+Utilizando as aulas de Android e Kotlin criar um aplicativo simples.
+ */
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val GOOGLE_URL = "https://www.googleapis.com/books/v1/volumes?q="
@@ -65,13 +80,16 @@ class MainActivity : AppCompatActivity() {
                     val item = itens.getJSONObject(i).getJSONObject("volumeInfo")
                     val titulo = item.optString("title", "Título desconhecido")
                     val capaLivro = item.optJSONObject("imageLinks")?.optString("thumbnail") ?: ""
-                    val lingua = item.optString("language").toLowerCase()?: ""
-                    novosLivros.add(Livro(titulo, capaLivro, lingua))
+                    val capaLivroHttps = capaLivro.replace("http", "https")
+                    Log.i("capa", capaLivroHttps)
+                    val lingua = item.optString("language") ?: ""
+                    novosLivros.add(Livro(titulo, capaLivroHttps, lingua))
                 }
 
                 for (i in 0..novosLivros.size-1){
-                    var livro = novosLivros[i]
-                    if (livro.getLingua().isNotBlank() && livro.getLingua() != "pt" && livro.getLingua() != "pt-br"){
+                    val livro = novosLivros[i]
+                    val lingua = livro.getLingua()
+                    if (lingua.isNotBlank() && lingua.lowercase() != "pt" && lingua.lowercase() != "pt-br" && (lingua.length == 2 || lingua.matches(Regex("^[a-zA-z]-[a-zA-z]$")))){
                         val respTraducao = URL(
                             String.format(MYMEMORY_URL, livro.getTitulo(), livro.getLingua(), "pt-BR")
                         ).readText()
@@ -83,6 +101,7 @@ class MainActivity : AppCompatActivity() {
                     }
 
                 }
+
 
                 withContext(Dispatchers.Main) {
                     livroAdapter.clear()
